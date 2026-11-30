@@ -2,7 +2,7 @@
   "schema": "mathesis.paper-targets.v1",
   "repository": "mathesis-papers/hanna-a381355",
   "branch": "main",
-  "harness_revision": "73f2e39795b89b9cda76f108b299a343bf978404",
+  "harness_revision": "c0756f2ae03c49960295600008c8c36f03671006",
   "auto_merge": false,
   "environment": {
     "lean_toolchain": "leanprover/lean4:v4.35.0",
