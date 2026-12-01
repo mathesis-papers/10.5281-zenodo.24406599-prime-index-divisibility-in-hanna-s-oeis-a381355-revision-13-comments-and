@@ -180,6 +180,53 @@
       },
       "state": "ready",
       "target_digest": "23f97850294955011fede6db9995e4b1ec3690ee561c11b75e5df8317fde0cb7"
+    },
+    "paper-60eedd79ab84f98dd453147d": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let F be a rational formal power series with constant and linear coefficients both one and [xⁿ]F^(pₙ) = 0 for every n ≥ 2, where pₙ is the one-based nth prime. Define aₙ = [xⁿ⁻¹](F′/F) for every n ≥ 1. Then F = exp(∑_{n≥1}(aₙ/n)xⁿ) as an equality of formal series over ℚ, including degree zero and the term a₁ = 1.",
+          "title": "Reconstructing A381353 from the logarithmic coefficients of A381355",
+          "value": "The A381355 terms through a given index d suffice to recover [xᵈ]F of A381353. Divide a₁ through a_d by their indices, use zero as the constant coefficient, and take the degree-d coefficient of the formal exponential. Each degree requires only finitely many products and rational operations.\n\nMa and Zhang identify S as the zero-constant formal primitive of F′/F. The product rule and the exponential derivative give (F exp(−S))′ = 0. Over ℚ, vanishing of the derivative forces every positive-degree coefficient to vanish, and the product has constant coefficient one. Multiplication by exp(S) yields the reconstruction in every degree.\n\nPaul D. Hanna supplied the A381353 source series and the logarithmic reconstruction example in A381355 revision 13. The manuscript credits Haobo Ma and Wenlin Zhang with the written proof. The A381353 revision 19 NAME, COMMENTS, EXAMPLE and PROGRAM and the A381355 revision 13 NAME, COMMENTS and EXAMPLE are cited in the note. https://oeis.org/history/view?seq=A381353&v=19 https://oeis.org/history/view?seq=A381355&v=13"
+        },
+        "zh": {
+          "statement": "设 F 为有理数域上的形式幂级数，常数项与一次项系数均为 1，且对每个 n ≥ 2 均有 [xⁿ]F^(pₙ) = 0，其中 pₙ 是从 1 开始编号的第 n 个素数。对每个 n ≥ 1 定义 aₙ = [xⁿ⁻¹](F′/F)。则在 ℚ[[x]] 中有 F = exp(∑_{n≥1}(aₙ/n)xⁿ)，等式包含常数项，也用到 a₁ = 1。",
+          "title": "从 A381355 的对数导数系数重构 A381353",
+          "value": "求 A381353 生成级数的第 d 次系数，只需知道 A381355 截至第 d 项的数据。将这些项分别除以各自的下标，令常数项为零，再取形式指数的第 d 次系数。每个次数只需有限次有理数运算。\n\nMa 和 Zhang 将 S 写成 F′/F 的零常数项形式原函数。由乘积法则与形式指数的求导公式，得到 (F exp(−S))′ = 0。在 ℚ 上，导数为零意味着所有正次数系数均为零，而该乘积的常数项为 1。再乘以 exp(S)，得到所有次数上的重构等式。\n\nPaul D. Hanna 给出了 A381353 的源级数，以及 A381355 第 13 版 EXAMPLE 中的对数重构公式。Haobo Ma 和 Wenlin Zhang 在本文中给出了书面证明。文中引用了 A381353 第 19 版的 NAME、COMMENTS、EXAMPLE 和 PROGRAM，以及 A381355 第 13 版的 NAME、COMMENTS 和 EXAMPLE。 https://oeis.org/history/view?seq=A381353&v=19 https://oeis.org/history/view?seq=A381355&v=13"
+        }
+      },
+      "review": {
+        "boundary_cases": "The equations at degrees zero and one prescribe F₀ = F₁ = 1. The first power equation is at n = 2 and uses p₂ = 3. Degree zero of F′/F gives a₁ = 1, since the inverse of F has constant coefficient one. The primitive S has constant coefficient zero and every denominator j + 1 is positive. At degree d the exponential sums k from zero through d inclusive. For d = 0 the sole term is S⁰/0! = 1. For d ≥ 0 powers with k > d contribute zero at that degree, so all coefficients of the formal exponential are determined by the displayed finite sums.",
+        "correspondence": {
+          "conclusion": "The target equates F and exp(S) as whole formal power series. It asserts reconstruction at every degree for each source solution, with the constant term and first logarithmic term included. Each formal exponential coefficient agrees with the source expression because summands of higher power than degree vanish.",
+          "correspondence": "The recurrence and initial conditions select the same source series as the manuscript. The index change n = j + 1 moves the degree-(n−1) coefficient of L to degree n of S with the prescribed rational divisor n. The proof excerpt supplies S′ = L and the constant-product argument. The target records their resulting equality, while the cited existence corollary establishes that its source predicate is realized.",
+          "definitions": "The coefficient map is [xʲ]. The coefficient of degree j in formalDerivative F is (j + 1)[x^(j+1)]F. Multiplying by F⁻¹ gives L = F′/F, and aSucc j = [xʲ]L gives a_(j+1). Thus xL has the source's offset-one coefficients. S has coefficient zero at degree zero and coefficient a_(j+1)/(j+1) at degree j+1. At degree d, formalExp S evaluates ∑_{k=0}^d [xᵈ](S^k)/k!, which is the formal exponential since S has zero constant coefficient.",
+          "hypotheses": "The predicate binds the rational formal series F and requires exactly its two initial coefficients and the power equation for each natural n with 2 ≤ n. The one-based prime convention uses n − 1 at those indices, where the subtraction is exact. The coefficient one at degree zero supplies the inverse used in L. The zero constant coefficient of S follows from its definition.",
+          "reviewer": "1fa308ef6c6bb869d933ab1658c124fc742de135f597b6bb309c6e62d68d3bd9",
+          "scope": "The candidate is the reconstruction equality in the companion corollary. The existence excerpt concerns the same source predicate and supplies nonvacuity through the prior construction. The preceding companion-quotient assertion and the prime-divisibility assertions have their own mathematical statements. Hanna receives credit for the sequence entries and the reconstruction example, and Ma and Zhang for the written proof bound here. The manuscript traces the related divisibility observation to A381353 revision 8, COMMENTS, March 11, 2025, 21:29:48 EDT. https://oeis.org/history/view?seq=A381353&v=8 https://oeis.org/history/view?seq=A381353&v=19 https://oeis.org/history/view?seq=A381355&v=13",
+          "source_statement": "The last assertion of the companion corollary is the logarithmic reconstruction of the series in the A381353 defining equations. The coverage table identifies it with the logarithmic series in A381355 revision 13, EXAMPLE. The pin includes the universal defining equations and the written proof of the equality in ℚ[[x]]."
+        },
+        "dependencies": "The coprime-schedules result supplies realization and uniqueness of the prime source by the triangular recurrence and the low-degree congruence. The reconstruction for each such F uses its unit constant coefficient, the normalized primitive, the product and exponential derivative identities, and characteristic zero of ℚ. In the manuscript the earlier HannaPrimeIndexLogDivisibility.result supplies rational existence and prime-divisibility witnesses. The written companion corollary supplies the exponential identity. The proposed file imports Mathlib. Pinned elaboration and independent correspondence review remain pending. https://github.com/the-omega-institute/trureturing/blob/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Invariants/HannaPrimeIndexLogDivisibility.lean",
+        "domains": "The proposition ranges over all F in ℚ[[x]] that satisfy the A381353 equations. Degrees, prime indices and power exponents use natural numbers. The nth prime for n ≥ 1 is obtained from the zero-based enumeration at n − 1. The rational values aSucc j encode exactly the offset-one data a_(j+1) as j runs through all natural numbers.",
+        "nonvacuity": "In the manuscript, the nth prime satisfies pₙ > n and is coprime to n!. The prime specialization of the construction theorem with slope one therefore gives a unique rational source series, whose coefficients are integers. At degree two the equation is 3f₂ + 3 = 0, so f₂ = −1. This is the first triangular step of the all-degree construction that realizes the source predicate with a nonconstant unit.",
+        "preparer": "34318c72f0b89fe9c5bbd6d845f8533a1354d1b1b19c264587745c4e3188f317",
+        "reviewer": "1fa308ef6c6bb869d933ab1658c124fc742de135f597b6bb309c6e62d68d3bd9",
+        "source_sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+        "target_digest": "136924501bf09954d7cc62c6c95d8ca860866b7bb8f6aab7a938ea0c9e2ab92f"
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "authors: bytes 464..606 sha256 044fa5d920e805583dd718c339131876952f96155fc75ab6131bf245a4e0a0db; coefficient: bytes 315..347 sha256 194dd177d797f862274c0c07677a9f70b9019f55131036a9fa707290289e46c6; definitions: bytes 1547..2044 sha256 cca0c5825eab56f9533400e4a814abb23d28ebf31206a7c2ad56b5f0a6b8c75b; existence: bytes 5768..5935 sha256 09947d18cbaf72a4071b3a37e249e77105f696683e94c3a82bcda14547f45c1d; formal: bytes 2212..2277 sha256 5b8d03ac93701aa3b3a24b826c856af783bb8d68963d15a1819dfa3e8efc7519; identity: bytes 6413..6536 sha256 5928382503e7a75c6e29b70e67094b4be8f751d0226c78a5c93884757b2d271c; oeis-source: bytes 15528..15811 sha256 03a9a4b425428a018bb12fa538c45b749c80a942a7be17c080fe3fe817263310; oeis-target: bytes 15253..15526 sha256 7c423d84f76f8906aa3ecd5d9e9a309f89cfe5d45b0a291dba298e3ceabfc120; proof: bytes 6658..6887 sha256 a1ac0f2fb9f5f6fb11ebd7363a55a6eeeb8b595b617df3cb043a23a8f1dca420; table: bytes 11759..11853 sha256 eb4bdc551f54adf65e01a37c7a9b9f434c98a17b88390a8e01d4bc0f66275ce6; written: bytes 13481..13602 sha256 7c2d23a9aa64242e4c5c603dafbd47463238bf84db320e8b3f27a4065d26ba52",
+        "path": "versions/v2/manuscript/note.tex",
+        "prior_credit": "Paul D. Hanna: original OEIS A381353/A381355 and shifted-power sibling conjectures and source entries; retain the paper’s exact source-history citations and prior references. Haobo Ma and Wenlin Zhang: this pinned written argument.",
+        "revision": "c2796fee3efd5de6e899fab5dad61469747c590f",
+        "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061"
+      },
+      "state": "preparing",
+      "target_digest": "136924501bf09954d7cc62c6c95d8ca860866b7bb8f6aab7a938ea0c9e2ab92f"
     }
   }
 }
