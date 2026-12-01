@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\newcommand{\\coeff}[1]{[x^{#1}]}",
+      "id": "coefficient",
+      "lean_fragment": "let coeff : ℕ → PowerSeries ℚ → ℚ :=\n    fun j F => PowerSeries.coeff (R := ℚ) j F",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "All series below are formal; no analytic convergence\nis required.",
+      "id": "formal",
+      "lean_fragment": "PowerSeries ℚ",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Fix $c\\in\\mathbb Z$ and a sequence of positive integers $(m_n)_{n\\ge2}$\nsuch that $\\gcd(m_n,n!)=1$ for every $n\\ge2$.",
+      "id": "exponents",
+      "lean_fragment": "∀ (c : ℤ) (d : ℕ → ℤ) (m : ℕ → ℕ),\n    (∀ n : ℕ, 2 ≤ n → 0 < m n ∧ Nat.Coprime (m n) (Nat.factorial n)) →",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Under the exponent hypotheses of Theorem~\\ref{thm:general}, let\n$c,d_2,d_3,\\ldots$ be any integers. The equations\n$F(0)=1$, $\\coeff1F=c$, and\n$\\coeff nF^{m_n}=m_nd_n$ for $n\\ge2$ determine a unique rational\nseries. It is integral, and\n\\[\n \\coeff{n-1}F'/F\\equiv nd_n\\pmod {m_n}\\quad(n\\ge2).\n\\]",
+      "id": "statement",
+      "lean_fragment": "∀ (c : ℤ) (d : ℕ → ℤ) (m : ℕ → ℕ),\n    (∀ n : ℕ, 2 ≤ n → 0 < m n ∧ Nat.Coprime (m n) (Nat.factorial n)) →\n    let equations : PowerSeries ℚ → Prop := fun F =>\n      coeff 0 F = 1 ∧\n      coeff 1 F = (c : ℚ) ∧\n      (∀ n : ℕ, 2 ≤ n → coeff n (F ^ (m n)) = (m n : ℚ) * (d n : ℚ))\n    ∃ F : PowerSeries ℚ,\n      equations F ∧\n      (∀ H : PowerSeries ℚ, equations H → H = F) ∧\n      (∀ j : ℕ, ∃ z : ℤ, coeff j F = (z : ℚ)) ∧\n      ∃ G : PowerSeries ℚ,\n        F * G = 1 ∧\n        (∀ j : ℕ, ∃ z : ℤ, coeff j G = (z : ℚ)) ∧\n        (∀ j : ℕ, ∃ a : ℤ, logCoeff F G j = (a : ℚ)) ∧\n        (∀ n : ℕ, 2 ≤ n → ∃ a : ℤ,\n          logCoeff F G (n - 1) = (a : ℚ) ∧\n          (m n : ℤ) ∣ (a - (n : ℤ) * d n))",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "The equations\n$F(0)=1$, $\\coeff1F=c$, and\n$\\coeff nF^{m_n}=m_nd_n$ for $n\\ge2$",
+      "id": "prescribed-equations",
+      "lean_fragment": "let equations : PowerSeries ℚ → Prop := fun F =>\n      coeff 0 F = 1 ∧\n      coeff 1 F = (c : ℚ) ∧\n      (∀ n : ℕ, 2 ≤ n → coeff n (F ^ (m n)) = (m n : ℚ) * (d n : ℚ))",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "determine a unique rational\nseries.",
+      "id": "rational-uniqueness",
+      "lean_fragment": "∃ F : PowerSeries ℚ,\n      equations F ∧\n      (∀ H : PowerSeries ℚ, equations H → H = F)",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "It is integral,",
+      "id": "integrality",
+      "lean_fragment": "(∀ j : ℕ, ∃ z : ℤ, coeff j F = (z : ℚ))",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Since $F(0)=1$, its inverse belongs to $\\mathbb Z[[x]]$",
+      "id": "derivative",
+      "lean_fragment": "∃ G : PowerSeries ℚ,\n        F * G = 1 ∧\n        (∀ j : ℕ, ∃ z : ℤ, coeff j G = (z : ℚ))",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Hence $L=F'/F$ has integer coefficients.",
+      "id": "logarithmic-derivative-definition",
+      "lean_fragment": "let logCoeff : PowerSeries ℚ → PowerSeries ℚ → ℕ → ℚ :=\n    fun F G j =>\n      ∑ i ∈ Finset.range (j + 1),\n        ((i + 1 : ℕ) : ℚ) * coeff (i + 1) F * coeff (j - i) G",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Hence $L=F'/F$ has integer coefficients.",
+      "id": "logarithmic-integrality",
+      "lean_fragment": "(∀ j : ℕ, ∃ a : ℤ, logCoeff F G j = (a : ℚ))",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "\\coeff{n-1}F'/F\\equiv nd_n\\pmod {m_n}\\quad(n\\ge2).",
+      "id": "logarithmic-congruence",
+      "lean_fragment": "(∀ n : ℕ, 2 ≤ n → ∃ a : ℤ,\n          logCoeff F G (n - 1) = (a : ℚ) ∧\n          (m n : ℤ) ∣ (a - (n : ℤ) * d n))",
+      "source": "source.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "9ae63f3faf61e3a96ead3bc7d0ee532da24600501041df795efcf30834f006f5",
+  "reading": {
+    "en": {
+      "contribution": "Ma and Zhang establish integral solvability through the triangular identity [x^n](B_n + t x^n)^(m_n) = [x^n]B_n^(m_n) + m_n t. Their recurrence f_n = d_n − [x^n]B_n^(m_n)/m_n gives an integer because the low-degree binomial congruence makes the quotient integral. Its nonzero multiplier gives uniqueness over the rationals and coefficient stability gives an entire formal series. The integral inverse and differentiation identity yield [x^(n−1)]((F'/F)F^(m_n)) = n d_n, which reduces to the stated logarithmic congruence.",
+      "credit": "Paul D. Hanna formulated the original generating-function problems and conjectures in OEIS A381353 and A381355. The manuscript identifies the observation in A381353 revision 8, March 11, 2025, 21:29:48 EDT, and the equivalent statements in A381353 revision 19 and A381355 revision 13. Hanna also supplied the shifted-family entries A393866 revision 17, A393867 revision 16 and A393868 revision 9. Haobo Ma and Wenlin Zhang provide the prescribed-diagonal corollary and its written proof in the pinned manuscript. The coverage table identifies this general extension as a result established by the note. The manuscript's earlier formal results concern specified prime and shifted-prime assertions. The cited sources are https://oeis.org/history/view?seq=A381353&v=8, https://oeis.org/history/view?seq=A381353&v=19, https://oeis.org/history/view?seq=A381355&v=13, https://oeis.org/history/view?seq=A393866&v=17, https://oeis.org/history/view?seq=A393867&v=16 and https://oeis.org/history/view?seq=A393868&v=9.",
+      "motivation": "The result determines the logarithmic residue associated with arbitrary prescribed power coefficients. In particular, in the variable-shift construction one can prescribe d_n = t_n[x^(n−1)]B_n^(m_n), where B_n is the already determined truncation. The factorial-coprime coefficient lemma makes this datum divisible by m_n, yielding the zero logarithmic residue required in the shifted-power application.",
+      "statement": "For every integer c, every sequence of integers d_n indexed by n ≥ 2, and every positive integer exponent schedule m_n satisfying gcd(m_n,n!) = 1 for n ≥ 2, exactly one rational formal series F satisfies F(0) = 1, [x]F = c and [x^n]F^(m_n) = m_n d_n. Every coefficient of F and of F'/F is integral. For every n ≥ 2 the degree-(n−1) coefficient of F'/F is congruent to n d_n modulo m_n.",
+      "title": "Prescribed power coefficients and their logarithmic congruence"
+    },
+    "zh": {
+      "contribution": "Ma 与 Zhang 利用新系数的三角结构，得到递推式 f_n=d_n−[x^n]B_n^(m_n)/m_n。阶乘互素条件保证除法所得结果为整数，而 m_n 非零保证每一步在有理数域上的唯一性。各阶系数方程的稳定性使递推确定完整的形式幂级数。随后利用整系数逆级数和恒等式 (F^m)'=m(F'/F)F^m，提取 n−1 次系数并约去 m_n，再应用低阶系数同余引理，得到精确的剩余类 n d_n。",
+      "credit": "Paul D. Hanna 提出了 OEIS A381353、A381355 中的原始生成函数问题和整除猜想。手稿将最早的相关观察追溯至 2025 年 3 月 11 日 21:29:48 EDT 的 A381353 第 8 版，并引用 A381353 第 19 版和 A381355 第 13 版中的等价表述。Hanna 亦提出移位幂级数相关的 A393866 第 17 版、A393867 第 16 版和 A393868 第 9 版中的问题。Haobo Ma 与 Wenlin Zhang 在本次固定版本手稿中给出任意指定对角系数的推论及书面证明。手稿所列的既有形式化结果分别涉及特定素数序列及移位素数序列的命题。原始文献版本见 https://oeis.org/history/view?seq=A381353&v=8、https://oeis.org/history/view?seq=A381353&v=19、https://oeis.org/history/view?seq=A381355&v=13、https://oeis.org/history/view?seq=A393866&v=17、https://oeis.org/history/view?seq=A393867&v=16、https://oeis.org/history/view?seq=A393868&v=9。",
+      "motivation": "该结果能够根据任意指定的幂级数系数确定对数导数的剩余类。在变动移位的递推问题中，取 d_n=t_n[x^(n−1)]B_n^(m_n)，其中 B_n 仅含已确定的低阶系数。阶乘互素条件下的系数引理保证该整数是 m_n 的倍数，因此相应的对数导数系数模 m_n 为零。",
+      "statement": "任取整数 c、以 n≥2 为指标的整数序列 d_n，以及满足 gcd(m_n,n!)=1 的正整数指数序列 m_n，则存在唯一的有理形式幂级数 F，使得 F(0)=1、[x]F=c，且对每个 n≥2 有 [x^n]F^(m_n)=m_n d_n。F 及其形式对数导数 F'/F 的全部系数均为整数，并且对每个 n≥2 有 [x^(n−1)](F'/F)≡n d_n (mod m_n)。",
+      "title": "指定幂级数系数及其对数导数的同余关系"
+    }
+  },
+  "repository": "mathesis-papers/hanna-a381355",
+  "review_scope": {
+    "boundary_cases": "The source equations at degrees zero and one fix the coefficients as 1 and c. The degree-n power equations and degree-(n−1) residue assertions both start at n = 2 and include that endpoint. The values m 0, m 1, d 0 and d 1 are unused by all equations and hypotheses, so extending the indexed sequences to functions on ℕ introduces no constraints or mathematical extra data. Zero and negative c and d_n remain admissible. The homogeneous case d_n = 0 for every n ≥ 2 recovers the zero-diagonal equations and divisibility. The case m_n = 1 is included and the corresponding integer residue condition holds modulo one. Integrality of F, G and F'/F includes degree zero, with constant coefficients 1, 1 and c respectively. The convolution defining logCoeff at degree j ranges over i = 0 through j inclusively, so it gives precisely one term when j = 0. All natural subtractions j−i in the convolution have i ≤ j. The subtraction n−1 occurs under n ≥ 2. The residue difference uses signed integer subtraction. The paper's failure example c = 1, m_2 = 2 is excluded by factorial coprimality, which the proposition retains. The formal-series construction is degreewise and all its coefficient calculations are finite, so no analytic limiting argument is needed.",
+    "correspondence": {
+      "conclusion": "The existentially quantified F satisfies every defining equation simultaneously. Every rational H satisfying equations must equal F, regardless of H's integrality or its logarithmic coefficients. Each coefficient of F has an integer witness. The existentially quantified inverse G has product one with F and integer coefficients in every degree. The finite convolution logCoeff has integer values in all degrees. For every n ≥ 2 its value at degree n−1 equals an integer a for which m_n divides a−n d_n in ℤ. This states the full specified congruence for the unique rational solution, including nonzero prescribed data.",
+      "correspondence": "The proposed proposition expresses a single exact universal solvability statement. The existential F and unrestricted rational comparison H give existence and uniqueness for the equations themselves. The coefficientwise integer witnesses are sufficient for an actual integer lift because a formal power series is determined by its full coefficient sequence. The product equality uniquely characterizes the inverse, and the finite convolution computes the formal derivative multiplied by that inverse. The residue witness a is uniquely determined by its equality with the rational coefficient because ℤ embeds injectively in ℚ. Divisibility of a−n d_n by the positive integer m_n is equivalent to the written congruence, including modulus one. Each step respects the source's positive exponent, signed datum and inclusive index conventions.",
+      "definitions": "The local function coeff is Mathlib's coefficient extraction on PowerSeries ℚ, corresponding to the manuscript's macro [x^j]. The local predicate equations contains the exact three defining conditions. The inverse is represented by G with F * G = 1. In the commutative rational formal power series ring, this equality characterizes the multiplicative inverse uniquely, so quantifying G in the conclusion is equivalent to using the inverse of F directly. The coefficient of degree i in the formal derivative of F is (i+1)[x^(i+1)]F. Multiplication by G therefore gives the coefficient of degree j in F'/F as the displayed finite sum over i = 0,...,j. Coefficientwise integer witnesses express membership in the image of the integer formal power series ring. The divisibility m_n ∣ (a−n d_n) uses the usual integer congruence convention.",
+      "hypotheses": "The universal binders range over all integers c, all integer-valued sequences d, and all natural-valued exponent sequences m. The sole admissibility premise requires 2 ≤ n to imply both strict positivity of m n and Nat.Coprime (m n) (Nat.factorial n). This reproduces the inherited factorial-coprime exponent condition at every required index. Values outside the specified index range play no role. Neither integrality of a potential rational solution nor any property of the prescribed data beyond being integers occurs as an additional hypothesis.",
+      "reviewer": "58d492d5d7013ca627838104542a56cd45a6e289a7162729eab7bf3179c4463a",
+      "scope": "The whole manuscript separates the prescribed-diagonal corollary from the homogeneous construction, prime specialization, companion power coefficients, exponential reconstruction, variable-shift recurrence, oddness, finite maximal parity-run result, printed-index refutation and unresolved primorial-ratio observation. The selected target covers the prescribed-diagonal corollary in its full generality, including its integral inverse and logarithmic integrality as established by the source's supporting calculation. The low-degree lemma, triangular identity, stability and derivative identity enter its proof as mathematical dependencies. The variable-shift theorem uses the prescribed-diagonal calculation degree by degree and its application is explained in the reading. Hanna receives credit for the referenced OEIS definitions and original conjectures, while Ma and Zhang receive authorship of the pinned written generalization. The manuscript explicitly lists prescribed diagonals and composite exponents as results proved in the note and identifies the general prescribed-diagonal result as having a written proof. The reported earlier fixed-prime formalizations and finite numerical checks retain their stated limited scopes. This preparation has no independently checked elaboration, source audit or proof admission.",
+      "source_statement": "The requested result is Corollary cor:diagonal, Prescribed diagonals, read together with its proof and the exponent hypotheses inherited from Theorem thm:general. It asserts a unique rational formal solution for arbitrary integer slope and independently prescribed integer data, integrality, and the logarithmic residue n d_n modulo m_n at every n ≥ 2. The inverse-integrality calculation from the general theorem applies to this solution because the prescribed-diagonal construction proves integrality and fixes the same constant coefficient one."
+    },
+    "dependencies": "The mathematical dependency identified for this target is Lemma lem:low, the low-degree coefficient congruence for arbitrary integral B with constant coefficient one, positive N and m, and gcd(m,N!) = 1. Its proof uses k times the binomial coefficient (m choose k) = m times (m−1 choose k−1), coprime cancellation, and the vanishing of coefficients of (B−1)^k below degree k. The triangular identity eq:triangular and coefficient stability in Theorem thm:general give the new coefficient uniquely over ℚ. Taking B_n to be the polynomial truncation through degree n−1, the prescribed-diagonal proof changes the homogeneous recursion to f_n = d_n − [x^n]B_n^(m_n)/m_n. The lemma gives integral division at N = n. The inverse recursion under F(0) = 1 gives an integral inverse. Formal differentiation, extraction at degree n−1, and cancellation of the nonzero m_n yield [x^(n−1)]((F'/F)F^(m_n)) = n d_n. Applying the coefficient congruence through degree n−1 yields the final signed integer divisibility. These are the proof dependencies of the requested prescribed-diagonal result. In the supplied whole-paper decomposition the low-coefficients entry is the designated reusable dependency. The source reports the earlier declaration D5.S1.Recurrence.Invariants.HannaPrimeIndexLogDivisibility.result in HannaPrimeIndexLogDivisibility.lean at de81f09d1b5868b1ef5f62c9c8cab94962481c39 for rational existence and prime divisibility for the original homogeneous source. At the same pinned revision, PrimePowerShiftLogDerivative.lean supplies generating_equation, generating_unique, hanna_conjecture and printed_formula_false for the fixed shifted family. PrimePowerShiftLogDerivativeOdd.lean supplies generating_coeff_pair and a393867_odd. Their reported scopes do not establish the arbitrary prescribed-diagonal congruence. The manuscript explicitly supplies a written proof for this general extension and reports finite checks of 24 prescribed-diagonal families through degree 24 in verify_siblings.py. Those checks have finite scope. The proposed Lean uses only Mathlib formal power series and arithmetic, with an explicit finite convolution for the logarithmic derivative. Actual elaboration in the pinned environment remains to be performed.",
+    "domains": "The slope c and each datum d_n belong to ℤ. The exponent m_n is a natural number required to be strictly positive at each index n ≥ 2. Factorial coprimality uses natural-number gcd and is equivalent to the paper's gcd condition for positive integers. Both the exhibited solution F and each rational competitor H belong to PowerSeries ℚ, the full ring of rational formal power series. Coefficientwise integrality is expressed by integer witnesses in every natural degree. Such witnesses determine an integer formal series because every sequence of integer coefficients determines a formal power series. The inverse G and the logarithmic coefficients are rational formal objects with separately asserted integer coefficients. The residue is expressed by integer divisibility after coercing the natural modulus and index into ℤ. There are no analytic convergence conditions.",
+    "nonvacuity": "For arbitrary signed c and d, the schedule m n = 1 for every n ≥ 2 satisfies positivity and gcd(1,n!) = 1. Its equations directly determine the series with coefficient 1 at degree zero, c at degree one and d_n at every degree n ≥ 2. Its formal inverse exists because the constant coefficient is one. The source additionally supplies admissible prime schedules q_n > n and prime-square schedules q_n² for primes q_n > n. These demonstrate that the hypotheses permit nontrivial moduli and composite moduli. For instance, constant slope c = 0, data d_2 = 1 and d_n = 0 for n ≥ 3 with the one-based prime schedule satisfy the hypotheses and force the coefficient f_2 = 1. This realizes a nonzero prescribed diagonal. The written recurrence establishes solvability for arbitrary data under every admissible schedule.",
+    "preparer": "9ae63f3faf61e3a96ead3bc7d0ee532da24600501041df795efcf30834f006f5",
+    "reviewer": "58d492d5d7013ca627838104542a56cd45a6e289a7162729eab7bf3179c4463a",
+    "source_sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+    "target_digest": "87bf7de803d66e63f3aee5992ee9d1e7316337d4f4396256c73fb904e682a158"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "authors: bytes 464..606 sha256 044fa5d920e805583dd718c339131876952f96155fc75ab6131bf245a4e0a0db; checks: bytes 14843..15204 sha256 7de4c4cb47385efd8df9ba0f03b120424a293d225fa369ed190f95ed35c1e6e9; coefficient: bytes 315..347 sha256 194dd177d797f862274c0c07677a9f70b9019f55131036a9fa707290289e46c6; derivative: bytes 5055..5351 sha256 fe9197ef1711e3bf589f965b07d23612242f952d3bb0cd9f58ae775e389723e5; exponents: bytes 3809..3926 sha256 ea10fc37f382577639125214dc2909f32ce4028026cf424914e1de84b49d7d81; formal: bytes 2212..2277 sha256 5b8d03ac93701aa3b3a24b826c856af783bb8d68963d15a1819dfa3e8efc7519; low: bytes 3163..3360 sha256 7e3d9ca463ecb0a5d8e191e95cd6dddc9b07d93c1246bf8cd7c0d8dbebc7312e; proof: bytes 7714..8027 sha256 bccc050e2a561be8bb1ee9c787d5cf85e1515e33f7d9f439b1bc5a47a16dd8ee; schedules: bytes 6974..7119 sha256 878979d3ba6c34d7f06e8dfd42daa7a9fc9ed380b77850aff9bc47492701ef26; shift-application: bytes 9009..9379 sha256 ca14ab4133154ec7a66d0d82600da02b90833cd98b7b620fd8e9627ea0c3b904; shift-statement: bytes 8705..8978 sha256 629db0966cf26af5ef86466fab7609d62966784537643116b0278438ccda70c9; stability: bytes 4793..4918 sha256 ef6736f0bb1d20380a9010ad217e870aa026a98efd028f866ccb66802d261e4f; statement: bytes 7391..7683 sha256 011ed83171aed2ede710b1dc9c8483ed641e25286e5163ff8317ce0583c54253; table: bytes 12524..12643 sha256 45aff3e453b613f27ca4fc40f5cf5a639df695ebab63a40a49f9b2e3dc155b24; triangle: bytes 4199..4466 sha256 180f7cadd8d2caca6a2e6f9f600579884d41f9cac8fbf3696cc736ec7e669aa4; written: bytes 14478..14598 sha256 dfc10f978692017454cfff37451c51d7a60c266354d2ef4066d5c7de183bed8e",
+    "path": "versions/v2/manuscript/note.tex",
+    "prior_credit": "Paul D. Hanna: original OEIS A381353/A381355 and shifted-power sibling conjectures and source entries; retain the paper’s exact source-history citations and prior references. Haobo Ma and Wenlin Zhang: this pinned written argument.",
+    "revision": "c2796fee3efd5de6e899fab5dad61469747c590f",
+    "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061"
+  },
+  "source_digest": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+  "sources": {
+    "source.md": {
+      "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let coeff : ℕ → PowerSeries ℚ → ℚ :=\n    fun j F => PowerSeries.coeff (R := ℚ) j F\n  let logCoeff : PowerSeries ℚ → PowerSeries ℚ → ℕ → ℚ :=\n    fun F G j =>\n      ∑ i ∈ Finset.range (j + 1),\n        ((i + 1 : ℕ) : ℚ) * coeff (i + 1) F * coeff (j - i) G\n  ∀ (c : ℤ) (d : ℕ → ℤ) (m : ℕ → ℕ),\n    (∀ n : ℕ, 2 ≤ n → 0 < m n ∧ Nat.Coprime (m n) (Nat.factorial n)) →\n    let equations : PowerSeries ℚ → Prop := fun F =>\n      coeff 0 F = 1 ∧\n      coeff 1 F = (c : ℚ) ∧\n      (∀ n : ℕ, 2 ≤ n → coeff n (F ^ (m n)) = (m n : ℚ) * (d n : ℚ))\n    ∃ F : PowerSeries ℚ,\n      equations F ∧\n      (∀ H : PowerSeries ℚ, equations H → H = F) ∧\n      (∀ j : ℕ, ∃ z : ℤ, coeff j F = (z : ℚ)) ∧\n      ∃ G : PowerSeries ℚ,\n        F * G = 1 ∧\n        (∀ j : ℕ, ∃ z : ℤ, coeff j G = (z : ℚ)) ∧\n        (∀ j : ℕ, ∃ a : ℤ, logCoeff F G j = (a : ℚ)) ∧\n        (∀ n : ℕ, 2 ≤ n → ∃ a : ℤ,\n          logCoeff F G (n - 1) = (a : ℚ) ∧\n          (m n : ℤ) ∣ (a - (n : ℤ) * d n))\n",
+    "state": "preparing",
+    "target_digest": "87bf7de803d66e63f3aee5992ee9d1e7316337d4f4396256c73fb904e682a158"
+  },
+  "target_id": "paper-5c635cc2f7629aee26c75168"
+}
