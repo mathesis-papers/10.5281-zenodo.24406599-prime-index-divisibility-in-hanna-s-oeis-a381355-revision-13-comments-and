@@ -110,18 +110,6 @@
       "subDir": null,
       "type": "git",
       "url": "https://github.com/leanprover-community/ProofWidgets4"
-    },
-    {
-      "configFile": "lakefile.toml",
-      "inherited": false,
-      "inputRev": "542ba53d78db1c99f9c4a762387f84c94f533b72",
-      "manifestFile": "lake-manifest.json",
-      "name": "trureturing",
-      "rev": "542ba53d78db1c99f9c4a762387f84c94f533b72",
-      "scope": "",
-      "subDir": null,
-      "type": "git",
-      "url": "https://github.com/the-omega-institute/trureturing.git"
     }
   ],
   "packagesDir": ".lake/packages",
