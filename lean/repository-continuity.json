@@ -1,0 +1,10 @@
+{
+  "schema": "mathesis.paper-repository-continuity.v1",
+  "provider": "github.com",
+  "repository_id": 1467591223,
+  "origin_repository": "mathesis-papers/hanna-a381355",
+  "current_repository": "mathesis-papers/10.5281-zenodo.24406599-prime-index-divisibility-in-hanna-s-oeis-a381355-revision-13-comments-and",
+  "anchor_revision": "736c011dde454fc82da1354f517586791459f1e0",
+  "anchor_registry_sha256": "a77af7ccf7a5368738b43b170ba9e527ce07e6d6be77b13c1b1feafeeac64047",
+  "owner_pull_request": 6
+}
