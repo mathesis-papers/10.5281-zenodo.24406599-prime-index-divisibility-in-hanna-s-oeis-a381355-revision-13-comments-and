@@ -1,0 +1,160 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\author{Haobo Ma\\thanks{ChronoAI Pte Ltd, Singapore.}\\and\nWenlin Zhang\\thanks{National University of Singapore; ChronoAI Pte Ltd, Singapore.}}",
+      "id": "authors",
+      "lean_fragment": "-- Haobo Ma and Wenlin Zhang give the written finite maximal run argument.",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "all $32$ coefficient pairs available through degree $63$, completed parity\nruns, the printed-formula example, and $24$ prescribed-diagonal families\nthrough degree $24$. These are finite checks rather than proofs of an\ninfinite statement.",
+      "id": "checks",
+      "lean_fragment": "-- The manuscript reports finite computational checks of pairs and completed runs.",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "\\newcommand{\\coeff}[1]{[x^{#1}]}",
+      "id": "coefficient",
+      "lean_fragment": "fun j U => PowerSeries.coeff (R := ℤ) j U",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "$U=1+x+2x^2+10x^3+\\cdots$",
+      "id": "example",
+      "lean_fragment": "-- Its displayed prefix is 1, 1, 2, 10, so the initial maximal run is [0, 1].",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Equation~\\eqref{eq:shift} has a unique rational solution, which is integral,\nand $p_n\\mid\\alpha_n$ for every $n>1$.",
+      "id": "existence",
+      "lean_fragment": "-- The source establishes a unique rational solution with integer coefficients.",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "All series below are formal; no analytic convergence\nis required.",
+      "id": "formal",
+      "lean_fragment": "let coeffZ : ℕ → PowerSeries ℤ → ℤ :=",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "\\bibitem{runs}\nPaul D. Hanna, \\emph{A393868}, The On-Line Encyclopedia of Integer\nSequences, March 29, 2026, revision 9, COMMENTS and EXAMPLE.\n\\url{https://oeis.org/A393868};\n\\href{https://oeis.org/history/view?seq=A393868&v=9}{revision 9}.",
+      "id": "oeis-runs",
+      "lean_fragment": "-- Hanna's A393868, revision 9, records the even-length observation.",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "\\bibitem{shift}\nPaul D. Hanna, \\emph{A393866}, The On-Line Encyclopedia of Integer\nSequences, March 29, 2026, revision 17, NAME, COMMENTS, FORMULA,\nEXAMPLE and PROGRAM. \\url{https://oeis.org/A393866};\n\\href{https://oeis.org/history/view?seq=A393866&v=17}{revision 17}.",
+      "id": "oeis-shift",
+      "lean_fragment": "-- Paul D. Hanna's A393866, revision 17, supplies the shifted series.",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Work in $\\mathbb F_2[[x]]$, retaining the notation $U,u_j$ for their\nreductions. The first pair is $u_0=u_1=1$. Suppose the pairs with\nindices below $2k$ agree, where $k\\ge1$. Set $n=2k+1$ and\n$H=U^{(p_n-1)/2}=\\sum_{r\\ge0}h_rx^r$. Here $p_n$ is odd,\n$H(0)=1$, and $U^{p_n}=UH^2$. Reducing \\eqref{eq:shift} gives\n\\[\n 0=\\coeff{2k+1}(1+x)UH^2\n   =\\sum_{j=0}^k(u_{2j+1}+u_{2j})h_{k-j}^{\\,2}\n   =u_{2k+1}+u_{2k}.\n\\]\nInduction proves the pairing.",
+      "id": "pair-proof",
+      "lean_fragment": "let parity : PowerSeries ℤ → ℕ → ZMod 2 :=\n    fun U j => (coeffZ j U : ZMod 2)\n  -- The proof derives adjacent pair equality by reducing the full recurrence\n  -- modulo two and inducting on k using the equation at n = 2 * k + 1.",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime, with $p_1=2$.",
+      "id": "prime",
+      "lean_fragment": "let p : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "The pinned\n\\href{https://github.com/the-omega-institute/trureturing/blob/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Parity/PrimePowerShiftLogDerivativeOdd.lean}{\\texttt{PrimePowerShiftLogDerivativeOdd.lean}}\nproves coefficient pairing in \\texttt{generating\\_coeff\\_pair}\nand oddness of $\\alpha_n$ for $n\\ge1$ in \\texttt{a393867\\_odd}.\nThe finite-run consequence and the general prescribed-diagonal and\nvariable-shift results have the written proofs above.",
+      "id": "prior",
+      "lean_fragment": "-- The manuscript credits generating_coeff_pair for pairing and a393867_odd for logarithmic oddness.",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "A parity change can occur only between two successive\npairs, so every completed run has even length.",
+      "id": "run-proof",
+      "lean_fragment": "let finiteMaximalRun : PowerSeries ℤ → ℕ → ℕ → Prop := fun U a b =>\n    a ≤ b ∧\n      (∀ j : ℕ, a ≤ j → j ≤ b → parity U j = parity U a) ∧\n      (0 < a → parity U (a - 1) ≠ parity U a) ∧\n      parity U (b + 1) ≠ parity U b\n  ∀ U : PowerSeries ℤ, shifted U →\n    ∀ a b : ℕ, finiteMaximalRun U a b → Even (b + 1 - a)",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Write $U=\\sum_{j\\ge0}u_jx^j$ for the series in A393866, revision 17,\nNAME and PROGRAM \\cite{shift}, defined by\n\\begin{equation}\\label{eq:shift}\n u_0=1,\\qquad\n \\coeff nU^{p_n}=p_n\\coeff{n-1}U^{p_n}\\quad(n\\ge1).\n\\end{equation}\nIts $n=1$ equation gives $u_1=1$. Put\n$\\alpha_n=\\coeff{n-1}U'/U$; these are the offset-one terms of\nA393867 \\cite{shiftlog}.",
+      "id": "source",
+      "lean_fragment": "let shifted : PowerSeries ℤ → Prop := fun U =>\n    coeffZ 0 U = 1 ∧\n      ∀ n : ℕ, 1 ≤ n →\n        coeffZ n (U ^ (p n)) = (p n : ℤ) * coeffZ (n - 1) (U ^ (p n))",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "Every $\\alpha_n$ is odd for $n\\ge1$. Moreover,\n$u_{2k}\\equiv u_{2k+1}\\pmod2$ for every $k\\ge0$.\nConsequently every finite maximal parity run in A393866 has even length.\nThis is A393868, revision 9, COMMENTS: ``It appears that all terms\nare even'' \\cite{runs}.",
+      "id": "statement",
+      "lean_fragment": "∀ U : PowerSeries ℤ, shifted U →\n    ∀ a b : ℕ, finiteMaximalRun U a b → Even (b + 1 - a)",
+      "source": "source.md"
+    },
+    {
+      "excerpt": "A393868, rev.\\ 9, COMMENTS & Proved: all finite parity-run lengths even, Corollary~\\ref{cor:odd}.",
+      "id": "table",
+      "lean_fragment": "∀ a b : ℕ, finiteMaximalRun U a b → Even (b + 1 - a)",
+      "source": "source.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "7c7855fb4f3829aeab70befaa3b4fc6e680f55cfee31af3af8861a5ad05f708c",
+  "reading": {
+    "en": {
+      "contribution": "The recurrence at degree one fixes the first pair of coefficients at one. Reduction modulo two and the shifted equation at each odd degree 2k+1 with k ≥ 1 establish equality of the parities at degrees 2k and 2k+1. The characteristic-two square in the power decomposition makes the induction possible. The finite-run contribution applies this pairing to maximality at both applicable boundaries. Every finite maximal run starts at an even index and ends at an odd index, so its inclusive length is even.",
+      "credit": "Paul D. Hanna supplied the original shifted recurrence in A393866, revision 17, and recorded the even-length observation in A393868, revision 9. Haobo Ma and Wenlin Zhang provide the written proof of the finite-run consequence. The manuscript credits the prior pinned Lean declarations generating_coeff_pair for coefficient pairing and a393867_odd for logarithmic oddness. https://oeis.org/history/view?seq=A393866&v=17 https://oeis.org/history/view?seq=A393867&v=16 https://oeis.org/history/view?seq=A393868&v=9 https://github.com/the-omega-institute/trureturing/blob/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Parity/PrimePowerShiftLogDerivativeOdd.lean",
+      "motivation": "A393868 records completed runs of equal parity in the coefficients of A393866. The pairing argument allows one to record a single parity for each pair of indices 2k and 2k+1 and obtain each completed run length by doubling the corresponding run length in the sequence of pair parities. Both even and odd coefficient runs obey this rule, including the initial finite run.",
+      "statement": "Let p_n be the nth prime, counted from p_1 = 2. For every integer formal power series U with constant coefficient one satisfying [x^n]U^(p_n) = p_n[x^(n−1)]U^(p_n) for every n ≥ 1, every nonempty finite maximal consecutive interval of coefficients of constant parity has even length. Maximality requires a parity change at the successor of the last index and at the predecessor of the first index whenever that predecessor exists.",
+      "title": "Even lengths of finite maximal parity runs in A393866"
+    },
+    "zh": {
+      "contribution": "首先由一次项递推式得到首对系数均为 1。随后在特征二中，将奇数指数的幂写成 U 与一个平方的乘积，利用平方仅含偶次项以及此前各对系数的配对性质，通过奇数次数 2k+1 的递推式归纳得到当前一对系数同奇偶。有限段的证明进一步利用两端的极大性，得到每个有限极大段从偶数下标开始、在奇数下标结束，因此包含完整的系数对且长度为偶数。",
+      "credit": "Paul D. Hanna 给出了 A393866 第 17 版中的移位递推式，并在 A393868 第 9 版提出所有段长均为偶数的观察。Haobo Ma 与 Wenlin Zhang 给出了有限极大段结论的书面证明。文稿注明，先前固定版本中的 Lean 声明 generating_coeff_pair 证明系数配对，a393867_odd 证明对数导数系数的奇性。https://oeis.org/history/view?seq=A393866&v=17 https://oeis.org/history/view?seq=A393867&v=16 https://oeis.org/history/view?seq=A393868&v=9 https://github.com/the-omega-institute/trureturing/blob/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Parity/PrimePowerShiftLogDerivativeOdd.lean",
+      "motivation": "A393868 记录 A393866 系数序列中已经结束的同奇偶段。利用下标为 2k 和 2k+1 的两个系数具有相同奇偶性这一性质，可以将每对系数的共同奇偶性记录一次，再将所得序列中每个已结束同奇偶段的长度乘以二。此方法同时适用于奇数段、偶数段以及从零下标开始的有限首段。",
+      "statement": "设 pₙ 为从 p₁=2 起计的第 n 个素数。对任意常数项为 1 且在所有 n≥1 时满足 [xⁿ]U^(pₙ)=pₙ[x^(n−1)]U^(pₙ) 的整数系数形式幂级数 U，其系数序列中的每个非空有限极大同奇偶连续段的长度均为偶数。极大性要求该段末项的下一项奇偶性不同，并且当起始下标大于零时，其前一项的奇偶性也不同。",
+      "title": "A393866 的有限极大同奇偶段长度均为偶数"
+    }
+  },
+  "repository": "mathesis-papers/hanna-a381355",
+  "review_scope": {
+    "boundary_cases": "The recurrence includes n = 1, at which the prime is 2 and the preceding coefficient is the degree-zero coefficient. All recurrence uses of n−1 are guarded by 1 ≤ n. The proof of pairing starts at k = 0. A run is an inclusive interval [a,b] with a ≤ b, so its length b+1−a is a positive natural number and the subtraction is exact. A singleton interval a = b is within the interval domain and pairing proves that it cannot meet both applicable maximality conditions. Reversed endpoints fail the nonempty interval condition. A run starting at a = 0 requires only the right boundary change. For a > 0, the subtraction a−1 is the genuine predecessor, and its parity must differ from that of the first coefficient. Every finite right endpoint requires a parity change at b+1. These conditions force an even start and an odd end. Both coefficient parities use the same conditions. An infinite constant-parity tail has no finite terminal index satisfying the required successor change. The assertion is wholly formal and contains no analytic limiting passage.",
+    "correspondence": {
+      "conclusion": "The sole mathematical conclusion of wishpool_target_prop is Even (b + 1 - a) for every finite maximal constant-parity interval of every integral solution of the shifted recurrence. The nonempty interval condition makes b+1−a its exact inclusive length, and Even expresses divisibility of this natural number by two. The universally quantified interval conditions admit runs of either parity and include the initial finite maximal run.",
+      "correspondence": "The manuscript proves equality modulo two of u_(2k) and u_(2k+1) for every k ≥ 0 from the shifted equations. Consider any interval in the target. Constant parity throughout the interval and a change at each applicable external boundary characterize a maximal finite run. If a = 0, it is even directly. If a > 0 were odd, a−1 and a would belong to the same pair, contradicting the predecessor condition. If b were even, b and b+1 would belong to the same pair, contradicting the successor condition. Writing a = 2r and b = 2s+1, the interval condition gives r ≤ s, and its length equals 2(s+1−r). This supplies the exact even-length conclusion including every initial and subsequent finite run. The source's written existence result and displayed coefficients realize the domain and the first run. The clause concerning the induction maps to the parity definition and its documented proof mechanism, while the recurrence and endpoint clauses supply the formal premises and conclusion.",
+      "definitions": "PowerSeries.coeff with coefficient ring ℤ extracts the coefficient of the indicated formal degree. Mathlib's Nat.nth Nat.Prime counts primes from index zero, so its argument n−1 for n ≥ 1 implements the source's one-based p_n. The shifted predicate requires constant coefficient one and the exact degree-n versus degree-(n−1) power-coefficient relation for every positive n, with the same exponent p_n on both sides and its integer cast as the multiplier. The parity function is reduction of the extracted coefficient into ZMod 2. The finiteMaximalRun predicate describes the nonempty inclusive interval [a,b], equal parity at every index in that interval, conditional predecessor change at positive a, and unconditional successor change at b+1.",
+      "hypotheses": "The series U ranges over all integral formal power series subject to the single shifted predicate containing the source equations. The endpoints range independently over all natural numbers subject to finiteMaximalRun. The source supplies a unique integral series satisfying these equations, so this quantification includes the actual A393866 series. Adjacent pairing is derived from the full recurrence during the proof. Neither adjacent pairing nor any particular initial coefficient beyond the source constant term is an additional premise.",
+      "reviewer": "07de478b0db5c2de9fe09236325e1e16d69141a2567d394f140107c5c03f4fa3",
+      "scope": "The entire manuscript includes the low-degree congruence, factorial-coprime constructions, prime-divisibility specialization, companion coefficients, exponential reconstruction, prescribed-diagonal congruence, variable shifts, logarithmic oddness, finite maximal parity runs, and the refutation of the printed degree-n formula. The selected target is specifically the finite maximal parity-run conclusion for the fixed shifted series. The adjacent-pair property is its mathematical proof ingredient, and the neighboring rational existence and uniqueness result supplies the realization of the integral domain. The selected full excerpts also contain references to prime divisibility and logarithmic oddness of α_n, which are separate source conclusions and are preserved as dependency and credit context. The manuscript's verification discussion attributes pairing to generating_coeff_pair and logarithmic oddness to a393867_odd in PrimePowerShiftLogDerivativeOdd.lean at the pinned revision de81f09d1b5868b1ef5f62c9c8cab94962481c39. It presents the finite-run consequence as the written argument of Haobo Ma and Wenlin Zhang, from Hanna's original A393866 and A393868 entries. Its finite-check discussion reports computational checks through degree 64, including 32 adjacent coefficient pairs and completed runs. The all-index mathematical basis is the written proof. The separate suggested primorial-ratio limit remains unresolved in the manuscript. The proposal is preparing and pinned elaboration and independent source-correspondence review remain pending. https://oeis.org/history/view?seq=A393866&v=17 https://oeis.org/history/view?seq=A393867&v=16 https://oeis.org/history/view?seq=A393868&v=9",
+      "source_statement": "The selected source statement is the sentence asserting that every finite maximal parity run in A393866 has even length, in Corollary ref{cor:odd}. The same scope occurs in the final sentence of its proof and in the coverage table entry for A393868, revision 9, COMMENTS. The source definition is equation ref{eq:shift}, beginning at n = 1. The preceding shifted-power corollary establishes the integral nature and rational uniqueness of the series whose coefficients form the runs."
+    },
+    "dependencies": "The source construction derives integrality and rational uniqueness from the low-degree factorial-coprime coefficient lemma, the triangular coefficient identity and its application to shifted prescribed power coefficients. The prime inequality p_n > n supplies the required coprimality for n ≥ 2. The direct proof of the target takes any integral series satisfying the full recurrence. Its first pair agrees because the degree-one equation fixes u₁ = 1. Reducing coefficients to the field with two elements and taking n = 2k+1 for k ≥ 1 gives an odd exponent p_n. For H = U^((p_n−1)/2) in that field, one has H(0) = 1 and U^(p_n) = UH². The shifted equation gives vanishing of the degree-(2k+1) coefficient of (1+x)UH². Squaring in characteristic two leaves even degrees, so this coefficient is the sum of the adjacent pair sums multiplied by the corresponding coefficients of H². Earlier pair sums vanish by induction and the remaining multiplier is one. Thus parity at indices 2k and 2k+1 agrees. If a positive run start were odd, it would agree in parity with its predecessor, contradicting maximality. If the run end were even, it would agree in parity with its successor, also contradicting maximality. The finite-run assertion follows by natural-number arithmetic. The manuscript reports the earlier declarations generating_equation and generating_unique for the integral shifted series, and generating_coeff_pair and a393867_odd for pairing and logarithmic oddness, respectively, in the pinned Trureturing sources at revision de81f09d1b5868b1ef5f62c9c8cab94962481c39. The proposed target uses the mathematical definitions available in Mathlib alone. The prior declarations provide attribution and describe the mathematical dependency of the written argument. https://github.com/the-omega-institute/trureturing/blob/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Parity/PrimePowerShiftLogDerivative.lean https://github.com/the-omega-institute/trureturing/blob/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Parity/PrimePowerShiftLogDerivativeOdd.lean",
+    "domains": "The target quantifies over every U in the ring of integer formal power series PowerSeries ℤ. The manuscript establishes that the fixed shifted recurrence has a unique rational solution and that every coefficient of that solution is an integer. Coefficientwise inclusion of integer series into rational series preserves the recurrence, and its injectivity together with the written rational uniqueness identifies every integral solution with the source series. The natural numbers index both the formal coefficients and the inclusive endpoints of finite runs, starting at degree zero. Casting an integer coefficient to ZMod 2 is reduction modulo two, the parity comparison used in the manuscript.",
+    "nonvacuity": "The preceding shifted-power corollary constructs the unique rational solution with integer coefficients by a triangular recurrence, using the low-degree coefficient congruence for integrality. At n = 1, the equation for U² gives 2u₁ = 2 because u₀ = 1. At n = 2, the equation for U³ gives 3u₂ + 3 = 3·3, hence u₂ = 2. Consequently the interval [0,1] is realized by the integral source solution, has constant odd parity, has no left predecessor, and has an even successor at index 2. Its positive length is two. The manuscript's displayed prefix also confirms these coefficient values. Existence and these numerical values establish realization of the premises and are available from the written argument.",
+    "preparer": "7c7855fb4f3829aeab70befaa3b4fc6e680f55cfee31af3af8861a5ad05f708c",
+    "reviewer": "07de478b0db5c2de9fe09236325e1e16d69141a2567d394f140107c5c03f4fa3",
+    "source_sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+    "target_digest": "1444e5371d19e3d7937d06c959a80bdf266dedbe07d358d696ef97db34be8c7a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "authors: bytes 464..606 sha256 044fa5d920e805583dd718c339131876952f96155fc75ab6131bf245a4e0a0db; checks: bytes 14967..15204 sha256 5d43c439a183745e99e138c8edea23e5de8821a9f15cd671f46fd409eef0e31d; coefficient: bytes 315..347 sha256 194dd177d797f862274c0c07677a9f70b9019f55131036a9fa707290289e46c6; example: bytes 10675..10700 sha256 66ea4e629a5c92b9c842f160c1b70268bb82f21fe411d4541d353b3d8acb6ea0; existence: bytes 8589..8704 sha256 6d13504222ac92c21252e9f456d524726bad8c1a1b11aae3fcecdb2300f7def7; formal: bytes 2212..2277 sha256 5b8d03ac93701aa3b3a24b826c856af783bb8d68963d15a1819dfa3e8efc7519; oeis-runs: bytes 16355..16595 sha256 7043e885327bbec50f96d75ff9b0b146b5158b5a7a5b092a7d3b450ced357960; oeis-shift: bytes 15813..16081 sha256 2bdb014c6e5880ab3eff1c3ca1b57d1f49befb13f0ab718fe554a17af2bc70e0; pair-proof: bytes 9716..10156 sha256 6e38fa78630da1c21c969a41a9c297a9a0bdc9c84025182d5be4be36709878c1; prime: bytes 1547..1590 sha256 b8d7c2c6ac154327ffd3606827a21927e3b79e404cd39ffbb2fa1e7be0e80d73; prior: bytes 14128..14598 sha256 316a09ebc103a1181c96973ea429d6976def9b56b725b5820cc2a80249db9d03; run-proof: bytes 10368..10468 sha256 c077e0e178ad114936233cb73d63e55f4aa10030e2f3c3dafe08e15cc648e7b2; source: bytes 8093..8442 sha256 a755e8d25ef17a87d5f22082a089525b5ddf8f8fb34415e33c3a80dcea6e95cd; statement: bytes 9426..9685 sha256 0184cea6221941d5db828fbf99c3e684ea9cad61587089cac3e013bb3445d965; table: bytes 12200..12297 sha256 955a7370b5ffe29246a26a1a21dcb01677385e94ea1614da1b41ca0cd1a9d4d1",
+    "path": "versions/v2/manuscript/note.tex",
+    "prior_credit": "Paul D. Hanna: original OEIS A381353/A381355 and shifted-power sibling conjectures and source entries; retain the paper’s exact source-history citations and prior references. Haobo Ma and Wenlin Zhang: this pinned written argument.",
+    "revision": "c2796fee3efd5de6e899fab5dad61469747c590f",
+    "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061"
+  },
+  "source_digest": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+  "sources": {
+    "source.md": {
+      "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Paul D. Hanna's A393866, revision 17, supplies the shifted series.\n-- Hanna's A393868, revision 9, records the even-length observation.\n-- Haobo Ma and Wenlin Zhang give the written finite maximal run argument.\n-- The source establishes a unique rational solution with integer coefficients.\n-- Its displayed prefix is 1, 1, 2, 10, so the initial maximal run is [0, 1].\n-- The manuscript credits generating_coeff_pair for pairing and a393867_odd for logarithmic oddness.\n-- The manuscript reports finite computational checks of pairs and completed runs.\ndef wishpool_target_prop : Prop :=\n  let p : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)\n  let coeffZ : ℕ → PowerSeries ℤ → ℤ :=\n    fun j U => PowerSeries.coeff (R := ℤ) j U\n  let shifted : PowerSeries ℤ → Prop := fun U =>\n    coeffZ 0 U = 1 ∧\n      ∀ n : ℕ, 1 ≤ n →\n        coeffZ n (U ^ (p n)) = (p n : ℤ) * coeffZ (n - 1) (U ^ (p n))\n  let parity : PowerSeries ℤ → ℕ → ZMod 2 :=\n    fun U j => (coeffZ j U : ZMod 2)\n  -- The proof derives adjacent pair equality by reducing the full recurrence\n  -- modulo two and inducting on k using the equation at n = 2 * k + 1.\n  let finiteMaximalRun : PowerSeries ℤ → ℕ → ℕ → Prop := fun U a b =>\n    a ≤ b ∧\n      (∀ j : ℕ, a ≤ j → j ≤ b → parity U j = parity U a) ∧\n      (0 < a → parity U (a - 1) ≠ parity U a) ∧\n      parity U (b + 1) ≠ parity U b\n  ∀ U : PowerSeries ℤ, shifted U →\n    ∀ a b : ℕ, finiteMaximalRun U a b → Even (b + 1 - a)\n",
+    "state": "preparing",
+    "target_digest": "1444e5371d19e3d7937d06c959a80bdf266dedbe07d358d696ef97db34be8c7a"
+  },
+  "target_id": "paper-2cfc89cc566a7db778963aac"
+}
